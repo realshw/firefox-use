@@ -41,6 +41,18 @@ def github_repo_info(driver, slug, timeout=60):
     return github_api_get(driver, _github_repo_path(slug), timeout=timeout)
 
 
+def github_repo_exists(driver, slug, timeout=60):
+    """True when the repository API returns 2xx for slug, False on 404, raising on other failures."""
+    # github_repo_info raises on 404, which aborts a loop checking a repo's old and new names after a rename.
+    url = github_api_url(_github_repo_path(slug))
+    status = fetch_status(driver, url, timeout=timeout)
+    if status == 404:
+        return False
+    if not 200 <= status < 300:
+        raise RuntimeError("%s: HTTP %s" % (url, status))
+    return True
+
+
 def github_repo_releases(driver, slug, latest=False, timeout=60, **params):
     """Repository releases newest first, or the latest release dict when latest is True.
 
