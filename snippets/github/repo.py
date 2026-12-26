@@ -1,4 +1,4 @@
-"""Read, edit and delete a GitHub repo: its home page, README, tree, files, search results and About."""
+"""Read, edit, rename and delete a GitHub repo: its home page, README, tree, files, search results and About."""
 
 import json
 import os
@@ -367,6 +367,70 @@ def github_edit_about(driver, new_desc=None, sections=None, timeout=20):
     after = driver.execute_script(_GITHUB_STATE_JS)
     print("ABOUT:", repr(before), "->", repr(after))
     return before, after
+
+
+def github_rename_repo(driver, slug, new_name, dry_run=True, timeout=45):
+    """Rename slug through Settings -> General; return True once the repo URL shows new_name.
+
+    Checks that new_name is available and stops before submitting while dry_run is True.
+    """
+    # The Repository name field sits inside GitHub's <auto-check> element, which rechecks the name
+    # asynchronously. Selenium's clear/send_keys plus a click submitted before it settled and GitHub answered
+    # "Repository name was not changed"; the native prototype setter plus input/change events starts the
+    # check, and requestSubmit submits after it succeeds. Wait on the URL change, not the flash message: a
+    # stale "was not changed" flash from an earlier attempt can satisfy a text wait on the old page.
+    slug = slug.strip("/")
+    owner, _, old_name = slug.partition("/")
+    if not owner or not old_name:
+        raise ValueError("slug must be owner/repo")
+    new_name = new_name.strip("/")
+    if not new_name or "/" in new_name:
+        raise ValueError("new_name must be one repository name")
+    if new_name == old_name:
+        print("GITHUB_RENAME: already named", new_name)
+        return True
+    target = "/%s/%s" % (owner, new_name)
+    goto(driver, "https://github.com/%s/settings" % slug)
+    if not wait_js(driver, "!!document.querySelector('#rename-field')", timeout=timeout):
+        raise RuntimeError("github_rename_repo: rename field did not load at " + driver.current_url)
+    got = driver.execute_script(
+        """
+    const inp = document.querySelector('#rename-field');
+    if (!inp) return null;
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    inp.focus();
+    set.call(inp, arguments[0]);
+    for (const t of ['input', 'change']) inp.dispatchEvent(new Event(t, {bubbles: true}));
+    return inp.value;
+    """, new_name)
+    if got != new_name:
+        raise RuntimeError("github_rename_repo: name field did not take %r" % (new_name, ))
+    available_js = ("(() => {"
+                    "  const inp = document.querySelector('#rename-field');"
+                    "  const ac = inp && inp.closest('auto-check');"
+                    "  return !!inp && inp.classList.contains('is-autocheck-successful') && !!ac &&"
+                    "    ac.innerText.includes(%s);"
+                    "})()" % json.dumps(new_name + " is available."))
+    if not wait_js(driver, available_js, timeout=timeout):
+        raise RuntimeError("github_rename_repo: name %r was not accepted as available" % new_name)
+    if dry_run:
+        print("GITHUB_RENAME: dry_run - %s -> %s available, nothing renamed" % (slug, new_name))
+        return False
+    driver.execute_script("document.querySelector(\"form[action*='/settings/rename']\").requestSubmit()")
+    path, settled = wait_value(lambda: driver.execute_script("return location.pathname"),
+                               accept=lambda p: p.rstrip("/") == target,
+                               timeout=timeout,
+                               tick=0.5)
+    if not settled:
+        raise RuntimeError("github_rename_repo: URL did not move to %s (at %s)" % (target, driver.current_url))
+    if not wait_js(driver,
+                   "document.querySelector('[data-testid=\"repo-name-link\"]') &&"
+                   " document.querySelector('[data-testid=\"repo-name-link\"]').innerText.trim() === %s" %
+                   json.dumps(new_name),
+                   timeout=timeout):
+        raise RuntimeError("github_rename_repo: new repo page did not show %r at %s" % (new_name, driver.current_url))
+    print("GITHUB_RENAME:", slug, "->", new_name)
+    return True
 
 
 def _github_delete_click_proceed(driver, timeout=20):
