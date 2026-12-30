@@ -60,10 +60,19 @@ Use `bing_search()` when you are unsure where to find something. Name the page a
 
 | Task | Helpers |
 | --- | --- |
-| Session | [`connect()`](snippets/common/session.py), [`reattach()`](snippets/common/session.py) |
-| Navigation | [`goto()`](snippets/common/navigate.py), [`page_text()`](snippets/common/page_sections.py), [`sections_find()`](snippets/common/page_sections.py) |
-| Waiting | [`wait_value()`](snippets/common/wait.py), [`wait_js()`](snippets/common/wait.py) |
-| Fetching | [`fetch_text()`](snippets/common/fetch.py), [`fetch_json()`](snippets/common/fetch.py), [`fetch_bytes()`](snippets/common/fetch.py) |
-| Tabs | [`tabs_list()`](snippets/common/tabs.py), [`tabs_close()`](snippets/common/tabs.py) |
-| Downloads | [`download_url()`](snippets/common/download.py), [`download_blob_url()`](snippets/common/download.py) |
-| Search | [`bing_search()`](snippets/bing/search.py), [`bing_search_many()`](snippets/bing/search.py) |
+| Session | [`connect()`][1], [`reattach()`][1] |
+| Navigation | [`goto()`][2], [`page_text()`][3], [`sections_find()`][3] |
+| Waiting | [`wait_value()`][4], [`wait_js()`][4] |
+| Fetching | [`fetch_text()`][5], [`fetch_json()`][5], [`fetch_bytes()`][5] |
+| Tabs | [`tabs_list()`][6], [`tabs_close()`][6] |
+| Downloads | [`download_url()`][7], [`download_blob_url()`][7] |
+| Search | [`bing_search()`][8], [`bing_search_many()`][8] |
+
+[1]: snippets/common/session.py
+[2]: snippets/common/navigate.py
+[3]: snippets/common/page_sections.py
+[4]: snippets/common/wait.py
+[5]: snippets/common/fetch.py
+[6]: snippets/common/tabs.py
+[7]: snippets/common/download.py
+[8]: snippets/bing/search.py

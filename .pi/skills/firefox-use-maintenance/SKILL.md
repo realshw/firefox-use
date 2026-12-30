@@ -37,7 +37,7 @@ Fix shared behavior in `snippets/common/` instead of copying a workaround into s
 
 ## Write snippets
 
-Read the [Selenium documentation](https://www.selenium.dev/llms.txt) before writing a snippet.
+Read the [Selenium documentation][1] before writing a snippet.
 
 Start each module with a one-sentence docstring. Scripts add a usage block. Public docstrings keep a one-sentence summary first because `scripts/help.py` prints it, then optionally add a short paragraph about return values, arguments, or exceptions. `_...` helpers get no docstring.
 
@@ -52,3 +52,5 @@ Treat element handles as snapshots and re-query after actions. Name constants `S
 Run `yapf -i <file>`, `prettier --write .`, `python3 -m py_compile <file>`, `scripts/help.py snippets/<site>`, and `git diff --stat`. Smoke-test pure helpers with a fake driver.
 
 Commit each concern separately as `<domain>: <verb phrase>`.
+
+[1]: https://www.selenium.dev/llms.txt
