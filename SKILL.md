@@ -36,7 +36,7 @@ If `scripts/exec.py` cannot read `cowork:selenium` or reports that the target is
 
 Wait on conditions with `wait_value()` or `wait_js()` instead of fixed delays. Pass `stable_ticks` when a value must stop changing before you use it.
 
-Load pages with `goto()`. Snippet API calls require a loaded page on the same site. Use `fetch_text()`, `fetch_json()`, or `fetch_bytes()` from that page for HTTP requests instead of `curl`, `wget`, or another fetch tool. Close tabs you opened that your answer does not cite.
+Load pages with `goto()`. Snippet API calls require a loaded page on the same site. Use `fetch_text()`, `fetch_json()`, or `fetch_bytes()` from that page for HTTP requests instead of `curl`, `wget`, or another fetch tool. Inspect links with `links_list()` or `links_find()`, enumerate controls with `form_controls_list()`, and verify text entry with `type_verified()`. Close tabs you opened that your answer does not cite.
 
 ## Download files
 
@@ -58,21 +58,31 @@ Use `bing_search()` when you are unsure where to find something. Name the page a
 
 ## Helpers
 
-| Task       | Helpers                                                        |
-| ---------- | -------------------------------------------------------------- |
-| Session    | [`connect()`][1], [`reattach()`][1]                            |
-| Navigation | [`goto()`][2], [`page_text()`][3], [`sections_find()`][3]      |
-| Waiting    | [`wait_value()`][4], [`wait_js()`][4]                          |
-| Fetching   | [`fetch_text()`][5], [`fetch_json()`][5], [`fetch_bytes()`][5] |
-| Tabs       | [`tabs_list()`][6], [`tabs_close()`][6]                        |
-| Downloads  | [`download_url()`][7], [`download_blob_url()`][7]              |
-| Search     | [`bing_search()`][8], [`bing_search_many()`][8]                |
+| Task          | Helpers                                                        |
+| ------------- | -------------------------------------------------------------- |
+| Session       | [`connect()`][1], [`reattach()`][1]                            |
+| Navigation    | [`goto()`][2], [`page_text()`][3], [`sections_find()`][3]      |
+| Links         | [`links_list()`][4], [`links_find()`][4]                       |
+| Waiting       | [`wait_value()`][5], [`wait_js()`][5]                          |
+| Forms         | [`form_controls_list()`][6]                                    |
+| Typing        | [`composer()`][7], [`type_verified()`][7]                      |
+| Fetching      | [`fetch_text()`][8], [`fetch_json()`][8], [`fetch_bytes()`][8] |
+| Tabs          | [`tabs_list()`][9], [`tabs_close()`][9]                        |
+| Downloads     | [`download_url()`][10], [`download_blob_url()`][10]            |
+| Output        | [`save_text()`][11], [`save_json()`][11], [`save_bytes()`][11] |
+| Session store | [`sessionstore_urls()`][12], [`sessionstore_restore()`][12]    |
+| Search        | [`bing_search()`][13], [`bing_search_many()`][13]              |
 
 [1]: snippets/common/session.py
 [2]: snippets/common/navigate.py
 [3]: snippets/common/page_sections.py
-[4]: snippets/common/wait.py
-[5]: snippets/common/fetch.py
-[6]: snippets/common/tabs.py
-[7]: snippets/common/download.py
-[8]: snippets/bing/search.py
+[4]: snippets/common/links.py
+[5]: snippets/common/wait.py
+[6]: snippets/common/forms.py
+[7]: snippets/common/type_verified.py
+[8]: snippets/common/fetch.py
+[9]: snippets/common/tabs.py
+[10]: snippets/common/download.py
+[11]: snippets/common/output.py
+[12]: snippets/common/sessionstore.py
+[13]: snippets/bing/search.py
