@@ -58,15 +58,15 @@ Use `bing_search()` when you are unsure where to find something. Name the page a
 
 ## Helpers
 
-| Task | Helpers |
-| --- | --- |
-| Session | [`connect()`][1], [`reattach()`][1] |
-| Navigation | [`goto()`][2], [`page_text()`][3], [`sections_find()`][3] |
-| Waiting | [`wait_value()`][4], [`wait_js()`][4] |
-| Fetching | [`fetch_text()`][5], [`fetch_json()`][5], [`fetch_bytes()`][5] |
-| Tabs | [`tabs_list()`][6], [`tabs_close()`][6] |
-| Downloads | [`download_url()`][7], [`download_blob_url()`][7] |
-| Search | [`bing_search()`][8], [`bing_search_many()`][8] |
+| Task       | Helpers                                                        |
+| ---------- | -------------------------------------------------------------- |
+| Session    | [`connect()`][1], [`reattach()`][1]                            |
+| Navigation | [`goto()`][2], [`page_text()`][3], [`sections_find()`][3]      |
+| Waiting    | [`wait_value()`][4], [`wait_js()`][4]                          |
+| Fetching   | [`fetch_text()`][5], [`fetch_json()`][5], [`fetch_bytes()`][5] |
+| Tabs       | [`tabs_list()`][6], [`tabs_close()`][6]                        |
+| Downloads  | [`download_url()`][7], [`download_blob_url()`][7]              |
+| Search     | [`bing_search()`][8], [`bing_search_many()`][8]                |
 
 [1]: snippets/common/session.py
 [2]: snippets/common/navigate.py
