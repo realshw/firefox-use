@@ -1,6 +1,6 @@
 ---
 name: firefox-use-maintenance
-description: Inspect recent Pi sessions for browser patterns, then save reusable firefox-use snippets and fixes. Use when maintaining the skill, committing changes, or reviewing browser-heavy sessions.
+description: Inspect recent Pi sessions for browser patterns, then save reusable firefox-use snippets and fixes. Use when editing the skill, committing changes, or reviewing browser-heavy sessions.
 ---
 
 # Maintain firefox-use
@@ -46,6 +46,8 @@ Comments explain why, not what. Put full-line comments above the code, keep trap
 Load dependencies with `exec(open("snippets/<site>/<file>.py").read())`. Keep site quirks in `snippets/<site>/` and shared code in `snippets/common/`. New folders need a docstring-only `snippets/<site>/__init__.py`.
 
 Treat element handles as snapshots and re-query after actions. Name constants `SITE_NOUN`, functions `site_verb_noun(driver, ...)`, and local helpers `_...`. Default hard-to-undo actions to `dry_run=True`.
+
+Keep `SKILL.md` in sync when public helpers change: update the Helpers table for commonly used helpers, and use reference-style links numbered from `[1]` in each `SKILL.md`, with definitions at the bottom.
 
 ## Validate and commit
 
