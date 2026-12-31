@@ -1,6 +1,6 @@
 ---
 name: firefox-use
-description: Drive the session's live Firefox with Selenium to read pages, search, fill forms, upload files, use logged-in sites, call APIs, and download files. Use instead of curl, wget, or other HTTP or search tools when a task needs Firefox cookies, tabs, or logins.
+description: Drive the session's live Firefox with Selenium to read pages, search, fill forms, upload files, use logged-in sites, call APIs, and download files. Use this browser instead of curl, wget, or any other HTTP or search tool.
 ---
 
 # Firefox Use
