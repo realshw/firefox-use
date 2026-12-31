@@ -5,16 +5,18 @@ description: Inspect recent Pi sessions for browser patterns, then save reusable
 
 # Maintain firefox-use
 
-Turn recent browser sessions into fixes and snippets for the `firefox-use` skill. Run commands from the `firefox-use` skill root.
+Turn recent browser sessions into fixes and snippets for the `firefox-use` skill. Run commands from the `firefox-use` skill root unless a section says otherwise.
 
 `scripts/extract.py` extracts blocks and reports mechanical flags. Reviewing the extract, judging reuse, and editing snippets remain part of the workflow. A Selenium block is a `bash` tool call that runs `scripts/exec.py`.
 
 ## Extract blocks
 
+Run these from the maintenance skill root:
+
 ```bash
-SKILL_DIR="$PWD/.pi/skills/firefox-use-maintenance"
-"$SKILL_DIR/scripts/extract.py" --out "$OUT" 2026-12-25 2026-12-31..2027-01-01
-"$SKILL_DIR/scripts/extract.py" --out "$OUT" "$SESSION_UUID"
+scripts/extract.py --out DIR YYYY-MM-DD
+scripts/extract.py --out DIR YYYY-MM-DD..YYYY-MM-DD
+scripts/extract.py --out DIR UUID
 ```
 
 `--out DIR` is required. Targets may mix session UUIDs, local dates, and inclusive `START..END` ranges. Omit targets to select every session. Sessions match by local start date and load from `$PI_CODING_AGENT_DIR/sessions`, which defaults to `~/.pi/agent/sessions`.
