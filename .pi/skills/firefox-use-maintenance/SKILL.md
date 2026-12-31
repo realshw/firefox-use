@@ -39,7 +39,7 @@ Fix shared behavior in `snippets/common/` instead of copying a workaround into s
 
 ## Write snippets
 
-Read the [Selenium documentation][1] before writing a snippet.
+Consult the [Selenium documentation][1] when a snippet uses a Selenium API or behavior the existing snippets do not already demonstrate.
 
 Start each module with a one-sentence docstring. Scripts add a usage block. Public docstrings keep a one-sentence summary first because `scripts/help.py` prints it, then optionally add a short paragraph about return values, arguments, or exceptions. `_...` helpers get no docstring.
 
