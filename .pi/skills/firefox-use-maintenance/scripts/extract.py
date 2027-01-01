@@ -33,6 +33,7 @@ EXEC_RE = re.compile(
     r"""(?:\./)?(?:[\w./${}~-]*/)?scripts/exec\.py)(?=\s|[;&|]|$)""")
 HEREDOC_RE = re.compile(r"""<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1(?=\s*(?:[|;&)>]|$))""")
 UUID_RE = re.compile(r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}')
+TEMP_REPL_RE = re.compile(r'tmux\s+new-session\b[^\n]*\bpython3\s+-i\b')
 DATE_RE = re.compile(r'\d{4}-\d{2}-\d{2}')
 
 
@@ -70,6 +71,9 @@ def _inline_stdin(line, match):
 
 def block_label(command):
     """A label for the scripts/exec.py block, or '' when the command is not a block."""
+    # Temporary python3 -i tmux harnesses test scripts/exec.py itself and are not browser blocks.
+    if TEMP_REPL_RE.search(command):
+        return ''
     lines = command.strip().splitlines()
     heredoc_end = None
     for index, line in enumerate(lines):
