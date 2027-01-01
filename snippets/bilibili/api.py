@@ -96,12 +96,33 @@ def bilibili_read_fav_folders(driver):
 def bilibili_read_folder_ids(driver, media_id):
     """One folder's entries as [{id, type}] from /x/v3/fav/resource/ids."""
     # No paging; cheap enough to re-pull the whole account for a verify. Two traps: a PGC type-24 entry is
-    # never in this list, and the endpoint shows an entry resource/list hides (a favourite whose video is
-    # gone still counts in media_count yet appears on no page of the list; /x/v3/fav/resource/infos
-    # answers data [] for that id, so find and remove it through this list). The counts can differ with
-    # nothing lost. Its real use is a verify that still answers when resource/list is blocked; this route
-    # is separate and need not wait on it.
+    # never in this list, and an entry hidden from resource/list still appears here while counting in
+    # media_count (view answers code 62012 and resource/infos answers data []), so find and remove it
+    # through this list. A dead favourite titled 已失效视频 stays in both lists and resource/infos still
+    # returns its metadata. Its real use is a verify that still answers when resource/list is blocked;
+    # this route is separate and need not wait on it.
     return bilibili_get_api(driver, '/x/v3/fav/resource/ids', media_id=media_id).get('data') or []
+
+
+def bilibili_read_resource_infos(driver, entries):
+    """Resource records from /x/v3/fav/resource/infos for entries given as ints, 'id:type' or [id, type].
+
+    A dead favourite still answers with its metadata here even though /x/web-interface/view returns -404;
+    an entry hidden from resource/list answers an empty list here but is present in bilibili_read_folder_ids.
+    """
+    # resources takes comma-separated <avid>:<type>; type 2 is video, 24 is PGC. The endpoint is the way to
+    # read a 已失效视频 entry whose view metadata is gone.
+    resources = []
+    for item in entries:
+        if isinstance(item, (tuple, list)):
+            avid, rtype = int(item[0]), int(item[1]) if len(item) > 1 else 2
+        elif isinstance(item, str):
+            parts = item.split(':')
+            avid, rtype = int(parts[0]), int(parts[1]) if len(parts) > 1 else 2
+        else:
+            avid, rtype = int(item), 2
+        resources.append('%d:%d' % (avid, rtype))
+    return bilibili_get_api(driver, '/x/v3/fav/resource/infos', resources=','.join(resources)).get('data') or []
 
 
 def bilibili_read_folder_medias(driver, media_id, sleep=BILIBILI_PAGE_SLEEP, order='mtime'):
