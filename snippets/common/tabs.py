@@ -1,6 +1,20 @@
 """List open tabs and close unused ones without losing the session's place."""
 
-from selenium.common.exceptions import WebDriverException
+from selenium.common.exceptions import NoSuchWindowException, WebDriverException
+
+
+def _active_handle(driver):
+    try:
+        return driver.current_window_handle
+    except NoSuchWindowException:
+        # The tab the session was on was discarded; adopt the first surviving tab so later calls recover.
+        for handle in driver.window_handles:
+            try:
+                driver.switch_to.window(handle)
+                return handle
+            except WebDriverException:
+                continue
+    return None
 
 
 def tabs_list(driver):
@@ -8,7 +22,7 @@ def tabs_list(driver):
 
     Privileged tabs such as about:newtab refuse title or url reads; they stay with empty strings.
     """
-    current = driver.current_window_handle
+    current = _active_handle(driver)
     rows = []
     try:
         for handle in driver.window_handles:
@@ -23,10 +37,12 @@ def tabs_list(driver):
             except WebDriverException:
                 rows.append({'handle': handle, 'title': '', 'url': '', 'current': handle == current})
     finally:
-        try:
-            driver.switch_to.window(current)
-        except WebDriverException:
-            pass
+        target = current or next((row['handle'] for row in rows), None)
+        if target is not None:
+            try:
+                driver.switch_to.window(target)
+            except WebDriverException:
+                pass
     return rows
 
 
@@ -45,7 +61,7 @@ def tabs_close(driver, handles=None, match=None, keep=None, dry_run=True):
     selectors = list(handles or ())
     if not selectors and not match:
         raise ValueError("tabs_close: give handles or match")
-    original = driver.current_window_handle
+    original = _active_handle(driver)
     result = {'closed': [], 'would_close': [], 'skipped': [], 'remaining': 0}
     for handle in list(driver.window_handles):
         try:
