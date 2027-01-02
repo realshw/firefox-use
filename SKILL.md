@@ -62,17 +62,31 @@ Use `bing_search()` when you are unsure where to find something. Name the page a
 
 ## Helpers
 
-| Task | Helpers |
-| --- | --- |
-| Session | [`connect()`](snippets/common/session.py), [`reattach()`](snippets/common/session.py) |
-| Navigation | [`goto()`](snippets/common/navigate.py), [`page_text()`](snippets/common/page_sections.py), [`sections_find()`](snippets/common/page_sections.py) |
-| Links | [`links_list()`](snippets/common/links.py), [`links_find()`](snippets/common/links.py) |
-| Waiting | [`wait_value()`](snippets/common/wait.py), [`wait_js()`](snippets/common/wait.py) |
-| Forms | [`form_controls_list()`](snippets/common/forms.py) |
-| Typing | [`composer()`](snippets/common/type_verified.py), [`type_verified()`](snippets/common/type_verified.py) |
-| Fetching | [`fetch_text()`](snippets/common/fetch.py), [`fetch_json()`](snippets/common/fetch.py), [`fetch_bytes()`](snippets/common/fetch.py) |
-| Tabs | [`tabs_list()`](snippets/common/tabs.py), [`tabs_close()`](snippets/common/tabs.py) |
-| Downloads | [`download_url()`](snippets/common/download.py), [`download_blob_url()`](snippets/common/download.py) |
-| Output | [`save_text()`](snippets/common/output.py), [`save_json()`](snippets/common/output.py), [`save_bytes()`](snippets/common/output.py) |
-| Session store | [`sessionstore_urls()`](snippets/common/sessionstore.py), [`sessionstore_restore()`](snippets/common/sessionstore.py) |
-| Search | [`bing_search()`](snippets/bing/search.py), [`bing_search_many()`](snippets/bing/search.py) |
+| Task          | Helpers                                                        |
+| ------------- | -------------------------------------------------------------- |
+| Session       | [`connect()`][1], [`reattach()`][1]                            |
+| Navigation    | [`goto()`][2], [`page_text()`][3], [`sections_find()`][3]      |
+| Links         | [`links_list()`][4], [`links_find()`][4]                       |
+| Waiting       | [`wait_value()`][5], [`wait_js()`][5]                          |
+| Forms         | [`form_controls_list()`][6]                                    |
+| Typing        | [`composer()`][7], [`type_verified()`][7]                      |
+| Fetching      | [`fetch_text()`][8], [`fetch_json()`][8], [`fetch_bytes()`][8] |
+| Tabs          | [`tabs_list()`][9], [`tabs_close()`][9]                        |
+| Downloads     | [`download_url()`][10], [`download_blob_url()`][10]            |
+| Output        | [`save_text()`][11], [`save_json()`][11], [`save_bytes()`][11] |
+| Session store | [`sessionstore_urls()`][12], [`sessionstore_restore()`][12]    |
+| Search        | [`bing_search()`][13], [`bing_search_many()`][13]              |
+
+[1]: snippets/common/session.py
+[2]: snippets/common/navigate.py
+[3]: snippets/common/page_sections.py
+[4]: snippets/common/links.py
+[5]: snippets/common/wait.py
+[6]: snippets/common/forms.py
+[7]: snippets/common/type_verified.py
+[8]: snippets/common/fetch.py
+[9]: snippets/common/tabs.py
+[10]: snippets/common/download.py
+[11]: snippets/common/output.py
+[12]: snippets/common/sessionstore.py
+[13]: snippets/bing/search.py

@@ -43,7 +43,7 @@ Keep extraction changes inside `snippets/`; touch `SKILL.md` only for helper lin
 
 ## Write snippets
 
-Read the [Selenium documentation](https://www.selenium.dev/llms.txt) when a snippet uses a Selenium API or behavior that existing snippets do not already demonstrate.
+Read the [Selenium documentation][1] when a snippet uses a Selenium API or behavior that existing snippets do not already demonstrate.
 
 Start each snippet module with a one-sentence docstring. Scripts also include a usage block in their docstring. For public functions, put a one-sentence summary first because `scripts/help.py` prints it, then optionally add a short paragraph about return values, arguments, or exceptions. `_...` helpers get no docstring.
 
@@ -53,7 +53,7 @@ Load dependencies with `exec(open("snippets/<site>/<file>.py").read())`. Keep si
 
 Treat element handles as snapshots and re-query after actions. Name constants `SITE_NOUN`, functions `site_verb_noun(driver, ...)`, and local helpers `_...`. Default hard-to-undo actions to `dry_run=True`.
 
-Keep `SKILL.md` in sync when public helpers change: update the Helpers table for commonly used helpers, and link each helper to its snippet file with an inline Markdown link, such as `[connect()](snippets/common/session.py)`.
+Keep `SKILL.md` in sync when public helpers change: update the Helpers table for commonly used helpers, and link each helper to its snippet file with a reference-style link numbered from `[1]`, such as `[connect()][1]`.
 
 ## Validate and commit
 
@@ -68,3 +68,5 @@ git diff --stat
 ```
 
 Commit each concern separately as `<domain>: <verb phrase>`.
+
+[1]: https://www.selenium.dev/llms.txt
